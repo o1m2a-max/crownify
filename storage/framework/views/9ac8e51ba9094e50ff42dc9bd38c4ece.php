@@ -1,9 +1,12 @@
  <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Crownify</title>
+    <meta name="csrf-token" content="<?php echo e(csrf_token()); ?>">
+
 
     <!-- CSS -->
     <link rel="stylesheet" href="<?php echo e(asset('css/style.css')); ?>">
@@ -11,16 +14,21 @@
 <body>
 
     <!-- NAVBAR -->
-    <nav class="navbar">
-        <h2>Crownify 👑</h2>
+   <nav class="navbar">
+    <h2>Crownify 👑</h2>
 
-        <a href="<?php echo e(url('/')); ?>">Home</a>
-        <a href="<?php echo e(url('/products')); ?>">Products</a>
-        <a href="<?php echo e(url('/cart')); ?>">
-            Cart (<span id="cart-count">0</span>)
-        </a>
-        
-    </nav>
+    <a href="<?php echo e(url('/')); ?>">Home</a>
+    <a href="<?php echo e(url('/products')); ?>">Products</a>
+
+    <?php
+        $cartCount = count(session('cart', []));
+    ?>
+
+    <a href="<?php echo e(url('/cart')); ?>">
+        Cart (<?php echo e($cartCount); ?>)
+    </a>
+</nav>
+
 
     <!-- PAGE CONTENT -->
     <main>
